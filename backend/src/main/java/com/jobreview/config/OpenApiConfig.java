@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.info.Contact;
 import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
+import io.swagger.v3.oas.annotations.servers.Server;
 import org.springframework.context.annotation.Configuration;
 
 /**
@@ -12,7 +13,7 @@ import org.springframework.context.annotation.Configuration;
  * Схема bearerAuth добавляет кнопку Authorize: туда вставляется JWT из /api/auth/login.
  */
 @Configuration
-@OpenAPIDefinition(info = @Info(
+@OpenAPIDefinition(servers = @Server(url = "http://localhost:3000"), info = @Info(
         title = "Контур API",
         version = "0.1.0",
         description = "Поиск работодателей, аналитика оценок, отзывы сотрудников и модерация обжалований.",

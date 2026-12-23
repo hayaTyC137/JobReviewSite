@@ -78,7 +78,15 @@ public class SecurityConfig {
                 // Без токена на закрытом маршруте отвечаем 401, а не редиректом на страницу входа
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        .requestMatchers(
+                                "/swagger-ui.html",
+                                "/swagger-ui/**",
+                                "/swagger-ui.css",
+                                "/swagger-ui-bundle.js",
+                                "/swagger-ui-standalone-preset.js",
+                                "/swagger-initializer.js",
+                                "/v3/api-docs/**"
+                        ).permitAll()
                         .requestMatchers("/oauth2/**", "/login/oauth2/**").permitAll()
                         .requestMatchers("/api/auth/login", "/api/auth/register", "/api/auth/providers").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/companies/**", "/api/locations", "/api/stats",
